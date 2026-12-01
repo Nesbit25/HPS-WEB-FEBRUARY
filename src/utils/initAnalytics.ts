@@ -20,7 +20,13 @@ export function initAnalytics(): void {
   w.dataLayer = w.dataLayer || [];
 
   // ---- Google Tag Manager ----
-  if (GTM_ENABLED) {
+  // The install snippet is inlined in index.html so GTM starts before this
+  // bundle loads. Inject here only when that snippet is absent, so the
+  // container is never loaded twice.
+  const gtmSnippetPresent = !!document.querySelector(
+    'script[src*="googletagmanager.com/gtm.js"]',
+  );
+  if (GTM_ENABLED && !gtmSnippetPresent) {
     w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     const gtm = document.createElement('script');
     gtm.async = true;
@@ -47,7 +53,8 @@ export function initAnalytics(): void {
     document.head.appendChild(ga);
 
     w.gtag = w.gtag || function gtag() { w.dataLayer.push(arguments); };
-    w.gtag('js', new Date());
+    // The index.html snippet already issues gtag('js'); don't repeat it.
+    if (!gtmSnippetPresent) w.gtag('js', new Date());
     // We send page_view manually on each SPA route change (see useAnalytics).
     w.gtag('config', GA4_MEASUREMENT_ID, { send_page_view: false });
   }
