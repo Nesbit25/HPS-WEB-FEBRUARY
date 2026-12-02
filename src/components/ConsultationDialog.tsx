@@ -118,11 +118,10 @@ ${formData.message ? `Additional Information:\n${formData.message}` : ''}
 
       if (response.ok) {
         console.log('✅ Consultation request submitted successfully');
-        // GA4 lead conversion (no-op if GA isn't loaded).
-        trackGA('generate_lead', {
-          form: 'consultation',
-          procedure: formData.procedureInterest,
-        });
+        // GA4 lead conversion (no-op if GA isn't loaded). Never include the
+        // chosen procedure or any other form value: health details stay in
+        // our own inquiry record and must not reach Google.
+        trackGA('generate_lead', { form: 'consultation' });
         setSubmitted(true);
       } else {
         console.error('Failed to submit consultation request');
@@ -447,7 +446,7 @@ ${formData.message ? `Additional Information:\n${formData.message}` : ''}
 
               <div className="bg-[#c9b896]/10 rounded-xl p-4 border border-[#c9b896]/30">
                 <p className="text-sm text-gray-300">
-                  By submitting this form, you consent to be contacted by Hanemann Plastic Surgery regarding your consultation request. Your information will be kept confidential.
+                  By submitting this form, you consent to be contacted by Hanemann Plastic Surgery regarding your consultation request.
                 </p>
               </div>
             </div>

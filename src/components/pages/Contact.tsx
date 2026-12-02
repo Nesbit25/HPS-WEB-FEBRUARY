@@ -213,7 +213,6 @@ export function Contact({ onNavigate, onOpenConsultation }: ContactProps) {
 
                 <p className="text-xs text-gray-400 text-center">
                   By submitting this form, you consent to be contacted by our team. 
-                  We respect your privacy and will never share your information.
                 </p>
               </form>
             </motion.div>

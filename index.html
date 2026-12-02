@@ -4,15 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Google Tag Manager (container GTM-PTLHWBTT). Install code exactly as
-         issued by Tag Manager. GA4 itself is loaded in src/utils/initAnalytics.ts. -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PTLHWBTT"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
-    <!-- End Google Tag Manager -->
+    <!--
+      Google Tag Manager (container GTM-PTLHWBTT) and GA4 are loaded from
+      src/utils/initAnalytics.ts, not from a static snippet here. That code
+      checks the page first, so Google tags never load on patient intake
+      forms, admin, or preview pages. Do not paste the GTM snippet back in.
+    -->
 
     <!--
       Only static, non-per-page tags live here. Title, description, canonical,

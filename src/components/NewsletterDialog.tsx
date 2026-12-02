@@ -137,7 +137,7 @@ export function NewsletterDialog({ open, onOpenChange }: NewsletterDialogProps) 
 
           <div className="bg-muted/20 rounded-xl p-4 border border-border">
             <p className="text-xs text-muted-foreground">
-              We respect your privacy. Your information will never be shared with third parties. You can unsubscribe at any time.
+              We respect your privacy. You can unsubscribe at any time.
             </p>
           </div>
 
