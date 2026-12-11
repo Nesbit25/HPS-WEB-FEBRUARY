@@ -144,7 +144,7 @@ export function StructuredData() {
     "logo": "https://hanemannplasticsurgery.com/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+1-555-123-4567",
+      "telephone": "+1-225-766-2166",
       "contactType": "Customer Service",
       "areaServed": "US",
       "availableLanguage": ["English"]
