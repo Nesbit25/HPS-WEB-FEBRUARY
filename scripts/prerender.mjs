@@ -106,6 +106,17 @@ async function run() {
 
   for (const route of routes) {
     const page = await browser.newPage();
+    // Keep build-time renders out of analytics: block Google tags and the
+    // site's own visitor tracking so each build doesn't log fake page views.
+    await page.setRequestInterception(true);
+    page.on('request', (req) => {
+      const url = req.url();
+      if (/googletagmanager\.com|google-analytics\.com|doubleclick\.net|\/analytics\/(session|event)/.test(url)) {
+        req.abort();
+      } else {
+        req.continue();
+      }
+    });
     try {
       await page.goto(`${ORIGIN}${route}`, { waitUntil: 'networkidle0', timeout: 45000 });
       // Wait until React has mounted real content (an <h1> or article body).
@@ -114,7 +125,12 @@ async function run() {
               (document.querySelector('h1') || document.querySelector('article') || document.querySelector('main')),
         { timeout: 15000 }
       ).catch(() => {});
-      const html = await page.content();
+      // Drop the Google tag scripts the app injected while rendering; the live
+      // app adds them itself, so leaving them in would load them twice.
+      const html = (await page.content()).replace(
+        /<script[^>]+src="https:\/\/www\.googletagmanager\.com\/[^"]*"[^>]*><\/script>/g,
+        '',
+      );
       const out = outPathFor(route);
       mkdirSync(dirname(out), { recursive: true });
       writeFileSync(out, html);
