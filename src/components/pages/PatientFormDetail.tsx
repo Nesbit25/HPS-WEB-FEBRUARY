@@ -302,7 +302,7 @@ export function PatientFormDetail({ onNavigate }: PatientFormDetailProps) {
   return (
     <>
       <SEOHead
-        title={`${currentForm.title} | Hanemann Plastic Surgery`}
+        title={currentForm.title}
         description={currentForm.description}
         path={`/patient-forms/${formId}`}
       />

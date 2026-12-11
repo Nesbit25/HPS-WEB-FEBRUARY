@@ -210,6 +210,16 @@ interface GalleryItem {
 }
 
 export function Gallery({ onNavigate, initialCategory, initialProcedure }: GalleryProps) {
+  // Each category page (/gallery/Breast etc.) gets its own heading, title and
+  // canonical so Google treats it as a page of its own, not a copy of /gallery.
+  const GALLERY_HEADINGS: Record<string, string> = {
+    Breast: 'Breast Surgery Before & After Photos',
+    Body: 'Body Contouring Before & After Photos',
+    Face: 'Facial Surgery Before & After Photos',
+    Nose: 'Rhinoplasty Before & After Photos',
+  };
+  const galleryHeading =
+    (initialCategory && GALLERY_HEADINGS[initialCategory]) || 'Before & After Photo Gallery';
   const { isAdmin, accessToken } = useAuth();
   const { isEditMode } = useEditMode();
   const routeNavigate = useNavigate();
@@ -1655,10 +1665,14 @@ export function Gallery({ onNavigate, initialCategory, initialProcedure }: Galle
   return (
     <div>
       <SEOHead
-        title="Photo Gallery | Real Patient Transformations"
-        description="View real before and after photos of plastic surgery results by Dr. Hanemann. Browse transformations across rhinoplasty, facelifts, breast augmentation, body contouring, and more."
+        title={galleryHeading}
+        description={
+          initialCategory
+            ? `Real ${initialCategory.toLowerCase()} surgery before and after photos of Dr. Hanemann's patients in Baton Rouge, LA.`
+            : "View real before and after photos of plastic surgery results by Dr. Hanemann in Baton Rouge, LA."
+        }
         keywords="before after photos, plastic surgery results, rhinoplasty before after, facelift results, breast augmentation photos, liposuction results, Dr. Hanemann gallery"
-        canonical="/gallery"
+        canonical={initialCategory ? `/gallery/${initialCategory}` : '/gallery'}
       />
       {/* Page Hero */}
 
@@ -1674,6 +1688,7 @@ export function Gallery({ onNavigate, initialCategory, initialProcedure }: Galle
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" />
             Back to Gallery
           </button>
+          <h1 className="text-white text-3xl md:text-5xl font-light tracking-wide mb-8">{galleryHeading}</h1>
           {/* Admin toolbar — staff-safe buttons only.
               Destructive/developer buttons (Clear All Cases, Rebuild All,
               Sync from GitHub, Force Refresh Cache, Debug Database,

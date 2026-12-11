@@ -8,4 +8,4 @@ Disallow: /admin/
 Disallow: /preview-hero
 Disallow: /patient-forms/
 
-Sitemap: https://hanemannplasticsurgery.com/sitemap.xml
+Sitemap: https://www.hanemannplasticsurgery.com/sitemap.xml

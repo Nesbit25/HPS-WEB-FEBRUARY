@@ -41,8 +41,8 @@ export function About({ onNavigate }: AboutProps) {
   return (
     <div>
       <SEOHead
-        title="About Dr. Michael Hanemann, MD | Board-Certified Plastic Surgeon"
-        description="Meet Dr. Michael Hanemann, a double board-certified plastic surgeon in Baton Rouge with over 15 years of experience. Faculty at LSU & Tulane medical schools, specializing in facial aesthetics and body contouring."
+        title="About Dr. Michael Hanemann | Baton Rouge Plastic Surgeon"
+        description="Meet Dr. Michael Hanemann, a double board-certified plastic surgeon in Baton Rouge with 15+ years of experience in facial, breast and body surgery."
         keywords="Dr. Hanemann, board certified plastic surgeon, Baton Rouge plastic surgeon, facial plastic surgery, double board certified, LSU plastic surgeon"
         canonical="/about"
       />
@@ -90,7 +90,7 @@ export function About({ onNavigate }: AboutProps) {
               <EditableText
                 contentKey="about_bio_heading"
                 defaultValue="Meet Dr. Michael S. Hanemann Jr., MD"
-                as="h2"
+                as="h1"
                 className="mb-6 text-[#faf9f7]"
               />
               <div className="space-y-4 text-gray-300">

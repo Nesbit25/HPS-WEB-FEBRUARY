@@ -3,12 +3,12 @@
 export const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "MedicalBusiness",
-  "@id": "https://hanemannplasticsurgery.com/#organization",
+  "@id": "https://www.hanemannplasticsurgery.com/#organization",
   "name": "Hanemann Plastic Surgery",
   "alternateName": "Dr. Michael Hanemann Plastic Surgery",
-  "url": "https://hanemannplasticsurgery.com",
-  "logo": "https://hanemannplasticsurgery.com/logo-full.png",
-  "image": "https://hanemannplasticsurgery.com/office.jpg",
+  "url": "https://www.hanemannplasticsurgery.com",
+  "logo": "https://www.hanemannplasticsurgery.com/logo-full.png",
+  "image": "https://www.hanemannplasticsurgery.com/office.jpg",
   "description": "Board-certified plastic surgeon Dr. Michael Hanemann specializes in aesthetic and reconstructive surgery including rhinoplasty, facelift, breast augmentation, and body contouring in Baton Rouge, Louisiana.",
   "priceRange": "$$$$",
   "telephone": "+1-225-766-2166",
@@ -48,16 +48,16 @@ export const localBusinessSchema = {
 export const physicianSchema = {
   "@context": "https://schema.org",
   "@type": "Physician",
-  "@id": "https://hanemannplasticsurgery.com/#physician",
+  "@id": "https://www.hanemannplasticsurgery.com/#physician",
   "name": "Dr. Michael S. Hanemann Jr.",
   "honorificPrefix": "Dr.",
   "givenName": "Michael",
   "familyName": "Hanemann",
   "honorificSuffix": "MD",
-  "image": "https://hanemannplasticsurgery.com/dr-hanemann.jpg",
+  "image": "https://www.hanemannplasticsurgery.com/dr-hanemann.jpg",
   "jobTitle": "Board-Certified Plastic Surgeon",
   "worksFor": {
-    "@id": "https://hanemannplasticsurgery.com/#organization"
+    "@id": "https://www.hanemannplasticsurgery.com/#organization"
   },
   "medicalSpecialty": [
     {
@@ -103,16 +103,16 @@ export const physicianSchema = {
 export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://hanemannplasticsurgery.com/#website",
-  "url": "https://hanemannplasticsurgery.com",
+  "@id": "https://www.hanemannplasticsurgery.com/#website",
+  "url": "https://www.hanemannplasticsurgery.com",
   "name": "Hanemann Plastic Surgery",
   "description": "Board-certified plastic surgeon in Baton Rouge offering rhinoplasty, facelift, breast augmentation, and body contouring procedures.",
   "publisher": {
-    "@id": "https://hanemannplasticsurgery.com/#organization"
+    "@id": "https://www.hanemannplasticsurgery.com/#organization"
   },
   "potentialAction": {
     "@type": "SearchAction",
-    "target": "https://hanemannplasticsurgery.com/search?q={search_term_string}",
+    "target": "https://www.hanemannplasticsurgery.com/search?q={search_term_string}",
     "query-input": "required name=search_term_string"
   }
 };
@@ -158,7 +158,7 @@ export const medicalProcedureSchema = (procedure: {
   "preparation": procedure.preparation,
   "howPerformed": procedure.howPerformed,
   "performer": {
-    "@id": "https://hanemannplasticsurgery.com/#physician"
+    "@id": "https://www.hanemannplasticsurgery.com/#physician"
   }
 });
 
@@ -170,7 +170,7 @@ export const reviewSchema = (reviews: Array<{
 }>) => ({
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "@id": "https://hanemannplasticsurgery.com/#organization",
+  "@id": "https://www.hanemannplasticsurgery.com/#organization",
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length,
@@ -207,7 +207,7 @@ export const serviceSchema = (service: {
   "description": service.description,
   "serviceType": service.serviceType,
   "provider": {
-    "@id": "https://hanemannplasticsurgery.com/#organization"
+    "@id": "https://www.hanemannplasticsurgery.com/#organization"
   },
   "areaServed": {
     "@type": "City",
@@ -224,18 +224,18 @@ export const homepageSchema = {
     websiteSchema,
     {
       "@type": "WebPage",
-      "@id": "https://hanemannplasticsurgery.com/#webpage",
-      "url": "https://hanemannplasticsurgery.com",
+      "@id": "https://www.hanemannplasticsurgery.com/#webpage",
+      "url": "https://www.hanemannplasticsurgery.com",
       "name": "Hanemann Plastic Surgery | Board-Certified Plastic Surgeon Baton Rouge",
       "isPartOf": {
-        "@id": "https://hanemannplasticsurgery.com/#website"
+        "@id": "https://www.hanemannplasticsurgery.com/#website"
       },
       "about": {
-        "@id": "https://hanemannplasticsurgery.com/#organization"
+        "@id": "https://www.hanemannplasticsurgery.com/#organization"
       },
       "description": "Dr. Michael Hanemann, double board-certified plastic surgeon in Baton Rouge. Expert in rhinoplasty, facelift, breast augmentation, and body contouring.",
       "breadcrumb": {
-        "@id": "https://hanemannplasticsurgery.com/#breadcrumb"
+        "@id": "https://www.hanemannplasticsurgery.com/#breadcrumb"
       }
     }
   ]

@@ -639,7 +639,7 @@ export function Home({ onNavigate, onOpenConsultation, heroPositionRequest, onHe
     <div>
       <SEOHead
         title="Plastic Surgeon Baton Rouge, LA | Dr. Hanemann"
-        description="Dr. Michael Hanemann, double board-certified plastic surgeon in Baton Rouge, LA. Expert rhinoplasty, facelifts, breast augmentation, body contouring. Serving Baton Rouge and surrounding areas."
+        description="Dr. Michael Hanemann is a double board-certified plastic surgeon in Baton Rouge, LA, offering rhinoplasty, facelifts, breast and body procedures."
         keywords="plastic surgeon Baton Rouge, Dr. Hanemann, rhinoplasty Baton Rouge, breast augmentation Baton Rouge, tummy tuck Baton Rouge, facelift Baton Rouge, board certified plastic surgeon Louisiana"
         canonical="/"
       />

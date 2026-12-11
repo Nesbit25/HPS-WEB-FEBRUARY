@@ -20,17 +20,26 @@ export function SEOHead({
   ogImage,
   schemaMarkup
 }: SEOHeadProps) {
-  const fullTitle = `${title} | Hanemann Plastic Surgery`;
+  // Google shows roughly 60 characters of a title. Add the brand suffix only
+  // when it fits; otherwise the page title stands alone.
+  const BRAND_SUFFIX = ' | Hanemann Plastic Surgery';
+  const fullTitle =
+    title.includes('Hanemann Plastic Surgery') || (title + BRAND_SUFFIX).length > 60
+      ? title
+      : `${title}${BRAND_SUFFIX}`;
 
-  // Use the live origin (and current path) so share/copy actions always
-  // generate a link to the site the visitor is actually on — not the old
-  // production URL. Falls back to the canonical production domain during
-  // SSR or any non-browser context.
-  const PRODUCTION_ORIGIN = 'https://hanemannplasticsurgery.com';
-  const runtimeOrigin =
-    typeof window !== 'undefined' && window.location?.origin
-      ? window.location.origin
-      : PRODUCTION_ORIGIN;
+  // Google shows roughly 155-160 characters of a description. Trim longer
+  // ones (e.g. imported blog excerpts) at a word boundary.
+  const MAX_DESC = 158;
+  const metaDescription =
+    description && description.length > MAX_DESC
+      ? `${description.slice(0, MAX_DESC - 1).replace(/\s+\S*$/, '').replace(/[\s,;:.-]+$/, '')}…`
+      : description;
+
+  const PRODUCTION_ORIGIN = 'https://www.hanemannplasticsurgery.com';
+  // Canonical and share URLs always point at the production www domain, so
+  // preview deployments never claim to be the main site.
+  const runtimeOrigin = PRODUCTION_ORIGIN;
   const runtimePath =
     canonical ??
     (typeof window !== 'undefined' && window.location?.pathname
@@ -45,13 +54,13 @@ export function SEOHead({
     <Helmet>
       {/* Basic Meta Tags */}
       <title>{fullTitle}</title>
-      <meta name="description" content={description} />
+      <meta name="description" content={metaDescription} />
       {keywords && <meta name="keywords" content={keywords} />}
       <link rel="canonical" href={fullCanonical} />
 
       {/* Open Graph Tags */}
       <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
+      <meta property="og:description" content={metaDescription} />
       <meta property="og:type" content={ogType} />
       <meta property="og:url" content={fullCanonical} />
       <meta property="og:image" content={resolvedOgImage} />
@@ -60,7 +69,7 @@ export function SEOHead({
       {/* Twitter Card Tags */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={resolvedOgImage} />
 
       {/* Medical/Health Specific */}

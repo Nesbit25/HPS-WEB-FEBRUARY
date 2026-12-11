@@ -12,7 +12,7 @@ interface BreadcrumbsProps {
 }
 
 export function Breadcrumbs({ items = [] }: BreadcrumbsProps) {
-  const baseUrl = 'https://hanemannplasticsurgery.com';
+  const baseUrl = 'https://www.hanemannplasticsurgery.com';
   
   // Don't render if no items
   if (!items || items.length === 0) {

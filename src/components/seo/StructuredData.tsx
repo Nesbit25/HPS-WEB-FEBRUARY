@@ -6,14 +6,14 @@ export function StructuredData() {
   const medicalBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
-    "@id": "https://hanemannplasticsurgery.com",
+    "@id": "https://www.hanemannplasticsurgery.com",
     "name": "Hanemann Plastic Surgery",
     "alternateName": "Dr. Hanemann Plastic Surgery",
     "description": "Board-certified plastic surgeon specializing in facial rejuvenation, rhinoplasty, breast augmentation, body contouring, and reconstructive surgery serving Baton Rouge, LA and surrounding areas.",
-    "url": "https://hanemannplasticsurgery.com",
+    "url": "https://www.hanemannplasticsurgery.com",
     "telephone": "+1-225-766-2166",
     "email": "drh@hanemannplasticsurgery.com",
-    "image": "https://hanemannplasticsurgery.com/logo.png",
+    "image": "https://www.hanemannplasticsurgery.com/images/hero/desktop/hero-slide-1.jpg",
     "priceRange": "$$$$",
     "address": {
       "@type": "PostalAddress",
@@ -127,12 +127,7 @@ export function StructuredData() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Hanemann Plastic Surgery",
-    "url": "https://hanemannplasticsurgery.com",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://hanemannplasticsurgery.com/search?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+    "url": "https://www.hanemannplasticsurgery.com"
   };
 
   // Organization Schema
@@ -140,8 +135,8 @@ export function StructuredData() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Hanemann Plastic Surgery",
-    "url": "https://hanemannplasticsurgery.com",
-    "logo": "https://hanemannplasticsurgery.com/logo.png",
+    "url": "https://www.hanemannplasticsurgery.com",
+    "logo": "https://www.hanemannplasticsurgery.com/images/logos/logo-main.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+1-225-766-2166",

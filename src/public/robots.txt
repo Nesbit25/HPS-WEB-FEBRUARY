@@ -10,7 +10,7 @@ Disallow: /admin/login
 Disallow: /admin/dashboard
 
 # Sitemap location
-Sitemap: https://hanemannplasticsurgery.com/sitemap.xml
+Sitemap: https://www.hanemannplasticsurgery.com/sitemap.xml
 
 # Crawl delay (optional - helps prevent server overload)
 Crawl-delay: 1

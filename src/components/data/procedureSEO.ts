@@ -22,9 +22,9 @@ export interface ProcedureSEO {
 
 export const procedureSEOData: Record<string, ProcedureSEO> = {
   rhinoplasty: {
-    title: "Rhinoplasty in Baton Rouge, LA | Nose Surgery by Dr. Hanemann",
+    title: "Rhinoplasty in Baton Rouge, LA | Dr. Hanemann",
     h1: "Rhinoplasty in Baton Rouge, LA",
-    description: "Expert rhinoplasty and revision nose surgery in Baton Rouge by double board-certified Dr. Hanemann. Natural-looking results, specialized ethnic rhinoplasty. Serving Baton Rouge and surrounding areas.",
+    description: "Rhinoplasty, revision and ethnic rhinoplasty in Baton Rouge by double board-certified Dr. Hanemann, with natural-looking results.",
     keywords: "rhinoplasty Baton Rouge, nose surgery Baton Rouge, revision rhinoplasty Louisiana, ethnic rhinoplasty, nose job Baton Rouge, Dr. Hanemann rhinoplasty",
     canonical: "/procedures/rhinoplasty",
     schema: {
@@ -71,9 +71,9 @@ export const procedureSEOData: Record<string, ProcedureSEO> = {
   },
   
   face: {
-    title: "Facelift in Baton Rouge, LA | Facial Rejuvenation by Dr. Hanemann",
+    title: "Facelift & Facial Surgery in Baton Rouge | Dr. Hanemann",
     h1: "Facelift & Facial Rejuvenation in Baton Rouge, LA",
-    description: "Natural facelift, neck lift, and facial rejuvenation in Baton Rouge by board-certified Dr. Hanemann. Restore youthful contours with subtle, refreshed results. Serving Baton Rouge, Prairieville, and Gonzales.",
+    description: "Facelift, neck lift and facial rejuvenation in Baton Rouge by double board-certified Dr. Hanemann, for subtle, refreshed results.",
     keywords: "facelift Baton Rouge, facial rejuvenation Baton Rouge, neck lift Louisiana, brow lift Baton Rouge, deep plane facelift, Dr. Hanemann facelift",
     canonical: "/procedures/face",
     schema: {
@@ -120,9 +120,9 @@ export const procedureSEOData: Record<string, ProcedureSEO> = {
   },
   
   breast: {
-    title: "Breast Surgery in Baton Rouge, LA | Augmentation & Lift by Dr. Hanemann",
+    title: "Breast Augmentation & Lift in Baton Rouge | Dr. Hanemann",
     h1: "Breast Procedures in Baton Rouge, LA",
-    description: "Expert breast augmentation, breast lift, and breast reconstruction in Baton Rouge by Dr. Hanemann. Natural-looking results tailored to your goals. Serving Baton Rouge and surrounding Louisiana communities.",
+    description: "Breast augmentation, lift, reduction and revision in Baton Rouge by double board-certified Dr. Hanemann, tailored to your goals.",
     keywords: "breast augmentation Baton Rouge, breast lift Baton Rouge, breast surgery Louisiana, breast implants Baton Rouge, Dr. Hanemann breast surgery",
     canonical: "/procedures/breast",
     schema: {
@@ -181,9 +181,9 @@ export const procedureSEOData: Record<string, ProcedureSEO> = {
   },
   
   body: {
-    title: "Body Contouring in Baton Rouge, LA | Tummy Tuck & Liposuction by Dr. Hanemann",
+    title: "Tummy Tuck & Liposuction in Baton Rouge | Dr. Hanemann",
     h1: "Body Contouring in Baton Rouge, LA",
-    description: "Expert tummy tuck, liposuction, and body contouring in Baton Rouge by Dr. Hanemann. Sculpt your body after weight loss or pregnancy. Serving Baton Rouge, Denham Springs, and surrounding areas.",
+    description: "Tummy tuck, liposuction, mommy makeover and body contouring in Baton Rouge by double board-certified Dr. Hanemann.",
     keywords: "tummy tuck Baton Rouge, liposuction Baton Rouge, body contouring Louisiana, mommy makeover Baton Rouge, abdominoplasty Baton Rouge, Dr. Hanemann body surgery",
     canonical: "/procedures/body",
     schema: {

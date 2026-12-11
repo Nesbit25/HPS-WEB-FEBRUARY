@@ -72,8 +72,8 @@ export function Contact({ onNavigate, onOpenConsultation }: ContactProps) {
   return (
     <div>
       <SEOHead
-        title="Contact Us | Schedule Your Consultation in Baton Rouge, LA"
-        description="Contact Dr. Hanemann's plastic surgery practice in Baton Rouge, LA. Call (225) 766-2166 or schedule your private consultation online. Serving Baton Rouge, Prairieville, Gonzales, and surrounding areas."
+        title="Contact Us | Baton Rouge, LA"
+        description="Schedule a private consultation with Dr. Hanemann in Baton Rouge, LA. Call (225) 766-2166 or request your appointment online."
         keywords="contact plastic surgeon, schedule consultation Baton Rouge, Baton Rouge plastic surgery appointment, Dr. Hanemann contact, 5233 Dijon Drive"
         canonical="/contact"
       />
@@ -102,7 +102,7 @@ export function Contact({ onNavigate, onOpenConsultation }: ContactProps) {
               <EditableText
                 contentKey="contact_form_heading"
                 defaultValue="Schedule a Consultation"
-                as="h2"
+                as="h1"
                 className="mb-8 text-[#faf9f7]"
               />
               
@@ -471,7 +471,7 @@ export function Contact({ onNavigate, onOpenConsultation }: ContactProps) {
           >
             <EditableText
               contentKey="contact_emergency_notice"
-              defaultValue="For existing patients with post-operative concerns: Please call our emergency line at (555) 123-4567. For medical emergencies, call 911 or visit your nearest emergency room."
+              defaultValue="For existing patients with post-operative concerns: Please call our emergency line at (225) 766-2166. For medical emergencies, call 911 or visit your nearest emergency room."
               as="p"
               className="text-gray-300"
               multiline

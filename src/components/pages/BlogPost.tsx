@@ -49,12 +49,12 @@ export function BlogPost({ onNavigate }: BlogPostProps) {
       name: 'Hanemann Plastic Surgery',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://hanemannplasticsurgery.com/logo.png'
+        url: 'https://www.hanemannplasticsurgery.com/images/logos/logo-main.png'
       }
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://hanemannplasticsurgery.com/blog/${post.slug}`
+      '@id': `https://www.hanemannplasticsurgery.com/blog/${post.slug}`
     }
   };
 

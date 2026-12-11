@@ -28,6 +28,7 @@ import { noseData, faceData, breastData, bodyData } from './components/data/proc
 import { getBlogPostBySlug } from './components/data/blogPosts';
 import { Button } from './components/ui/button';
 import { StructuredData } from './components/seo/StructuredData';
+import { NotFound } from './components/pages/NotFound';
 import { HeroImagePreview } from './components/HeroImagePreview';
 
 export default function App() {
@@ -217,14 +218,8 @@ function AppContent() {
               />
             )
           } />
-          {/* Fallback route */}
-          <Route path="*" element={
-            <Home 
-              onNavigate={handleNavigate}
-              onOpenConsultation={() => setConsultationOpen(true)}
-              onOpenNewsletter={() => setNewsletterOpen(true)}
-            />
-          } />
+          {/* Fallback route: a real "not found" page (noindex) */}
+          <Route path="*" element={<NotFound onNavigate={handleNavigate} />} />
         </Routes>
       </main>
 
