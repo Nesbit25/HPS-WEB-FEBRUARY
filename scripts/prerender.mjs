@@ -90,7 +90,18 @@ async function run() {
   console.log(`Prerendering ${routes.length} routes...`);
 
   const server = await startServer();
-  const browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox', '--disable-setuid-sandbox'] });
+  // On Vercel's build machines the stock Chrome is missing system libraries,
+  // so use the slim Chromium build made for serverless/Lambda environments.
+  let launchOptions = { headless: 'new', args: ['--no-sandbox', '--disable-setuid-sandbox'] };
+  if (process.env.VERCEL) {
+    const chromium = (await import('@sparticuz/chromium')).default;
+    launchOptions = {
+      headless: true,
+      args: [...chromium.args, '--no-sandbox', '--disable-setuid-sandbox'],
+      executablePath: await chromium.executablePath(),
+    };
+  }
+  const browser = await puppeteer.launch(launchOptions);
   let ok = 0, fail = 0;
 
   for (const route of routes) {
